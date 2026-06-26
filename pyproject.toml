@@ -11,4 +11,8 @@ dependencies = [
     "opencv-python>=4.11.0.86",
     "scipy>=1.15.3",
     "setuptools>=80.9.0",
+    "scikit-learn>=1.5.0",
+    "torch>=2.3.0",
+    "torchvision>=0.18.0",
+    "pillow>=10.0.0",
 ]

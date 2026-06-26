@@ -1,1 +1,9 @@
 datasets/glcm.json
+
+# Trainierte Modelle & Auswertungen (per Skript reproduzierbar)
+models/
+results/
+
+# Python-Artefakte
+__pycache__/
+*.pyc
