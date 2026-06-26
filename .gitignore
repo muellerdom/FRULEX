@@ -3,6 +3,8 @@ datasets/glcm.json
 # Trainierte Modelle & Auswertungen (per Skript reproduzierbar)
 models/
 results/
+*.pt
+*.onnx
 
 # Python-Artefakte
 __pycache__/

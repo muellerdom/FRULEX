@@ -21,8 +21,8 @@ from PIL import Image
 from train_cnn import MODELS, build_model, build_transforms, pick_device
 
 
-def load_model(device):
-    ckpt_path = MODELS / "mobilenet_v3_fruit.pt"
+def load_model(device, ckpt_path=None):
+    ckpt_path = Path(ckpt_path) if ckpt_path else MODELS / "mobilenet_v3_fruit.pt"
     if not ckpt_path.exists():
         raise SystemExit(
             f"Kein Modell unter {ckpt_path}. Erst trainieren:\n"
@@ -77,10 +77,12 @@ def main():
     parser.add_argument("--min-confidence", type=float,
                         default=DEFAULT_MIN_CONFIDENCE,
                         help="unterhalb dieser Top-1-Sicherheit kein Vorschlag")
+    parser.add_argument("--checkpoint", default=None,
+                        help="anderes Modell, z. B. models/mobilenet_v3_external.pt")
     args = parser.parse_args()
 
     device = pick_device()
-    model, classes = load_model(device)
+    model, classes = load_model(device, args.checkpoint)
     _, eval_tf = build_transforms()
 
     for path_str in args.images:

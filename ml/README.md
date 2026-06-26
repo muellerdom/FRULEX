@@ -122,15 +122,38 @@ MobileNetV3 verliert dabei ~15 PP (Hardswish/depthwise sind quant-empfindlich) �
 ohne Verlust ginge das via **Quantization-Aware-Training**. Dynamische
 Quantisierung ist hier ungeeignet (bricht auf ~38 % ein).
 
+## 7. Externer Datensatz statt Eigendaten (Branch `feature/external-dataset-fruveg`)
+
+```bash
+uv add datasets   # einmalig
+uv run python ml/train_external.py --epochs 15 --finetune
+# Fremdbild mit dem externen Modell testen:
+uv run python ml/predict.py bild.jpg --checkpoint models/mobilenet_v3_external.pt
+```
+
+Trainiert MobileNetV3 auf einem **Internet-Datensatz mit variablen Hintergründen**
+([HF: Nattakarn/fruit-and-vegetable-image-recognition](https://huggingface.co/datasets/Nattakarn/fruit-and-vegetable-image-recognition),
+36 Klassen, 2492/623) statt auf den eigenen Studiobildern. FRUVEG67 selbst ist
+nicht öffentlich ladbar (nur Paper), daher diese vergleichbare Alternative.
+
+**Ergebnis — Hypothese „variable Hintergründe → robuster auf Fremdbildern" bestätigt:**
+
+| Fremdbild | Hauseigen (dunkler Grund) | Extern (variable Hintergründe) |
+|---|---|---|
+| Banane auf weiß | Banane-normal 56.9 % → enthält sich | **banana 100.0 %** ✅ |
+| Einkaufswagen (mehrere Früchte) | 50.8 % → enthält sich | mango 99.2 % ❌ selbstsicher falsch |
+
+**Nuancierte Lehre — kein Modell ist allein ideal:**
+- Externes Modell: **hintergrund-robust** auf Fremdbildern, aber nur **grobe**
+  Labels (`banana`, nicht `Banane-Fairtrade-BIO`) und 87 % auf eigenem Testset.
+- Hauseigenes Modell: **fein** (30 deutsche SKUs, 98.7 %), aber hintergrund-fragil.
+- Das Einkaufswagen-Bild zeigt zudem: bei Mehrobjekt-Szenen ist Einzel-Label-
+  Klassifikation grundsätzlich das falsche Werkzeug (→ `count_yolo.py`), und mehr
+  Konfidenz ist nicht gleich besser (hier selbstsicher „mango").
+- **Konsequenz:** Der beste Weg ist nicht „externe Daten statt Eigendaten",
+  sondern die **feinen SKUs mit variablen/augmentierten Hintergründen** zu
+  trainieren (Background-Randomisierung). Dieses Experiment belegt empirisch,
+  dass die Hintergrund-Varianz der entscheidende Hebel ist.
+
 ## Hardware
 Nutzt automatisch **MPS** (Apple Silicon), sonst CUDA, sonst CPU.
-
-## Nächste sinnvolle Schritte (noch offen)
-- **Mehr Tütenbilder** sammeln — aktuell nur ~2/Klasse; der Bag-Test (62 %) steigt
-  damit deutlich.
-- **Robustheit gegen Hintergrund:** Classifier auf variablen Hintergründen /
-  YOLO-Crops nachtrainieren (behebt sowohl den Zähl-Domain-Shift als auch
-  Handyfotos).
-- **Echte Gewichte** pro Bild erfassen → Fusion fair evaluieren.
-- **YOLO fine-tunen** auf annotierten Boxen eurer Artikel (volle Sortiments-Abdeckung).
-- **Quantization-Aware-Training** für verlustfreies Int8.
