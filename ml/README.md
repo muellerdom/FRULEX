@@ -1,7 +1,7 @@
 # ml/ — Erweiterung der Klassifikation
 
 Erweitert FRULEX vom handcrafted-Feature-Ansatz (GLCM/LBP/Farbe + KNN/Decision Tree)
-um lernende Klassifikatoren. Beide Skripte werden **vom Repo-Root** ausgeführt.
+um lernende Klassifikatoren. Alle Skripte werden **vom Repo-Root** ausgeführt.
 
 ## 1. Baseline — stärkere flache Klassifikatoren
 
@@ -58,13 +58,79 @@ aus. **Konfidenz-Schwelle (Default 60%):** liegt die Top-1-Sicherheit darunter,
 wird *kein* Vorschlag angezeigt, sondern „Keine sichere Erkennung" — besser
 nichts zeigen als falsch raten. Begründung des Werts steht kommentiert im Code.
 
+## 4. Gewicht-Fusion (Bild + Waage)
+
+```bash
+uv run python ml/train_cnn_fusion.py --epochs 18 --finetune --include-tuete
+```
+
+Late-Fusion-Netz: MobileNetV3-Merkmale **+ Gewicht** (1 Skalar) → MLP → Klasse.
+Idee: Sortenverwechslung (Apfel-/Tomatensorten) über das Gewicht auflösen, das
+eine Kasse ohnehin misst. Gewicht wird aus den realen Exemplar-Gewichten in
+`data.csv` je Sorte gezogen (+/-5 % Mess-Rauschen simuliert die Waage).
+
+**Ergebnis — ehrliches Negativergebnis auf diesem Datensatz:**
+- Clean Test **97.8%**, Bag-Test **58.6%** — beides ~1 PP *unter* dem reinen
+  Bildmodell (98.7 % / 62.1 %).
+- **Warum kein Gewinn:** Der Clean-Test ist mit 98.7 % bereits gesättigt (nur ~3
+  Fehler/232) — es gibt schlicht kaum Kopf­raum, den das Gewicht füllen könnte.
+  Zudem ist das Gewicht hier *simuliert*, nicht pro Bild real gemessen.
+- **Wann es hilft:** mit echten Waagen-Werten pro Bild und einem größeren, real
+  schwierigeren Datensatz. Die Architektur ist korrekt und einsatzbereit; nur
+  die Datenlage gibt den Effekt nicht her. Saubere Messung wäre ein gezielter
+  Vergleich nur auf den Verwechslungs-Gruppen (Äpfel/Tomaten) mit echten Gewichten.
+
+## 5. Mehrere Früchte zählen (YOLO → Classifier)
+
+```bash
+uv add ultralytics   # einmalig
+uv run python ml/count_yolo.py szene.jpg --det-conf 0.25
+```
+
+Zwei-Stufen-Pipeline: vortrainiertes **YOLO** detektiert Objekt-Boxen → jeder
+Ausschnitt geht durch den feinen MobileNet-Classifier → **Stückzahl je Sorte**.
+
+**Grenzen (ehrlich):**
+- Euer Datensatz hat **keine Box-Labels** → eigener Detektor nicht trainierbar.
+  COCO-YOLO kennt vom Sortiment nur apple/banana/orange als Objektklassen.
+- Im Test (komponierte Szene, 2 Äpfel + Banane + Orange): 4 Boxen korrekt
+  detektiert/gezählt, aber die Apfel-Crops wurden als „Orange" klassifiziert —
+  **Domain-Shift**: der Classifier lernte dunklen Hintergrund, die Crops liegen
+  auf hellem Grund. Fix: Classifier auf Crops/variablen Hintergründen nachtrainieren.
+- Für euer kontrolliertes Setup ist klassische Segmentierung (`remove_bg` +
+  Connected Components, habt ihr schon) + Classifier die robustere Zähl-Alternative.
+
+## 6. Edge-Deployment (ONNX + Quantisierung)
+
+```bash
+uv run python ml/export_onnx.py
+```
+
+Exportiert das trainierte Modell nach ONNX und quantisiert es (statisch,
+per-channel, mit Kalibrierbildern). Verifiziert Export-Treue + **echte**
+Test-Accuracy + CPU-Latenz.
+
+**Ergebnis:**
+| Variante | Accuracy | Größe | CPU-Latenz |
+|---|---|---|---|
+| FP32 ONNX | 98.7 % | 17 MB | 5.2 ms/Bild |
+| Int8 (statisch) | 83.6 % | 4.7 MB | 2.4 ms/Bild |
+
+**Empfehlung:** FP32-ONNX ist mit 17 MB schon edge-tauglich bei voller
+Genauigkeit → Standard-Artefakt. Int8 nur bei hartem Speicher-/Latenzbudget;
+MobileNetV3 verliert dabei ~15 PP (Hardswish/depthwise sind quant-empfindlich) —
+ohne Verlust ginge das via **Quantization-Aware-Training**. Dynamische
+Quantisierung ist hier ungeeignet (bricht auf ~38 % ein).
+
 ## Hardware
 Nutzt automatisch **MPS** (Apple Silicon), sonst CUDA, sonst CPU.
 
 ## Nächste sinnvolle Schritte (noch offen)
-- **Mehr Tütenbilder** sammeln — aktuell nur ~2/Klasse; der Bag-Test (62%) steigt
+- **Mehr Tütenbilder** sammeln — aktuell nur ~2/Klasse; der Bag-Test (62 %) steigt
   damit deutlich.
-- **Sensor-Fusion:** Gewicht (steckt schon im Dateinamen / `stat`-Features) als
-  Zusatz-Input ins CNN — stark gegen Sortenverwechslung.
-- **YOLO:** Objekterkennung statt Klassifikation, um mehrere Früchte zu *zählen*.
-- **Edge-Deployment:** Modell nach TFLite/ONNX quantisieren.
+- **Robustheit gegen Hintergrund:** Classifier auf variablen Hintergründen /
+  YOLO-Crops nachtrainieren (behebt sowohl den Zähl-Domain-Shift als auch
+  Handyfotos).
+- **Echte Gewichte** pro Bild erfassen → Fusion fair evaluieren.
+- **YOLO fine-tunen** auf annotierten Boxen eurer Artikel (volle Sortiments-Abdeckung).
+- **Quantization-Aware-Training** für verlustfreies Int8.
