@@ -1,1 +1,6 @@
 datasets/glcm.json
+__pycache__/
+*.pyc
+.venv/
+cert.pem
+key.pem

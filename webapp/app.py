@@ -85,4 +85,11 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("webapp.app:app", host="0.0.0.0", port=8000, reload=True)
+
+    ssl_args = {}
+    cert = os.path.join(ROOT, "cert.pem")
+    key = os.path.join(ROOT, "key.pem")
+    if os.path.exists(cert) and os.path.exists(key):
+        ssl_args = {"ssl_certfile": cert, "ssl_keyfile": key}
+
+    uvicorn.run("webapp.app:app", host="0.0.0.0", port=8000, reload=True, **ssl_args)
