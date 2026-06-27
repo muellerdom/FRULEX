@@ -1,0 +1,65 @@
+Device: mps
+30 Klassen erkannt.
+Tuetenbilder: +38 ins Training, 29 als Bag-Test zurueckgehalten
+Train: 938 Bilder | Test: 232 Bilder
+Epoch 01/18 | train_loss=1.868 train_acc=0.525 | test_acc=0.552
+Epoch 02/18 | train_loss=0.535 train_acc=0.836 | test_acc=0.677
+Epoch 03/18 | train_loss=0.352 train_acc=0.881 | test_acc=0.797
+Epoch 04/18 | train_loss=0.281 train_acc=0.902 | test_acc=0.836
+Epoch 05/18 | train_loss=0.239 train_acc=0.925 | test_acc=0.892
+Epoch 06/18 | train_loss=0.208 train_acc=0.933 | test_acc=0.944
+Epoch 07/18 | train_loss=0.110 train_acc=0.964 | test_acc=0.957
+Epoch 08/18 | train_loss=0.105 train_acc=0.959 | test_acc=0.970
+Epoch 09/18 | train_loss=0.101 train_acc=0.965 | test_acc=0.978
+Epoch 10/18 | train_loss=0.125 train_acc=0.955 | test_acc=0.953
+Epoch 11/18 | train_loss=0.107 train_acc=0.967 | test_acc=0.970
+Epoch 12/18 | train_loss=0.095 train_acc=0.968 | test_acc=0.987
+Epoch 13/18 | train_loss=0.103 train_acc=0.969 | test_acc=0.961
+Epoch 14/18 | train_loss=0.065 train_acc=0.983 | test_acc=0.961
+Epoch 15/18 | train_loss=0.073 train_acc=0.975 | test_acc=0.978
+Epoch 16/18 | train_loss=0.073 train_acc=0.973 | test_acc=0.970
+Epoch 17/18 | train_loss=0.100 train_acc=0.971 | test_acc=0.948
+Epoch 18/18 | train_loss=0.057 train_acc=0.981 | test_acc=0.944
+
+Beste Test-Accuracy: 0.987  (Modell -> /Users/dominikmuller/Projects/GitHub/FRULEX/models/mobilenet_v3_fruit.pt)
+
+=== Per-Klasse-Report (Test-Split) ===
+                          precision    recall  f1-score   support
+
+  Apfel-GOLDEN-DELICIOUS      1.000     1.000     1.000         8
+      Apfel-Jonagold-BIO      1.000     1.000     1.000         6
+         Apfel-Pink-Lady      0.889     1.000     0.941         8
+        Apfel-Royal-Gala      1.000     0.875     0.933         8
+                Aprikose      1.000     1.000     1.000         8
+               Aubergine      1.000     1.000     1.000         8
+        Banane-Fairtrade      1.000     0.714     0.833         7
+    Banane-Fairtrade-BIO      0.800     1.000     0.889         8
+           Banane-normal      1.000     1.000     1.000         7
+             Birne-Tafel      1.000     1.000     1.000         8
+          Birne-rot-gelb      1.000     1.000     1.000         7
+                Erdbeere      1.000     1.000     1.000         7
+                 Fenchel      1.000     1.000     1.000         8
+                   Gurke      1.000     1.000     1.000         8
+                    KIWI      1.000     1.000     1.000         8
+                 Kirsche      1.000     1.000     1.000         8
+            Lauchzwiebel      1.000     1.000     1.000         7
+              Mandarinen      1.000     1.000     1.000         8
+               Nektarine      1.000     1.000     1.000         8
+                  Orange      1.000     1.000     1.000         8
+                 Paprika      1.000     1.000     1.000         8
+          Pfirsich-Platt      1.000     1.000     1.000         8
+               Radischen      1.000     1.000     1.000         8
+          Suesskartoffel      1.000     1.000     1.000         8
+        Tomaten-Cocktail      1.000     1.000     1.000         8
+Tomaten-Cocktail-Strauch      1.000     1.000     1.000         8
+         Tomaten-Strauch      1.000     1.000     1.000         7
+           Trauben-Gruen      1.000     1.000     1.000         8
+             Trauben-Rot      1.000     1.000     1.000         8
+                Zucchini      1.000     1.000     1.000         8
+
+                accuracy                          0.987       232
+               macro avg      0.990     0.986     0.987       232
+            weighted avg      0.989     0.987     0.987       232
+
+=== Bag-Test (zurueckgehaltene Tuetenbilder, n=29): accuracy = 0.621 ===
+Confusion Matrix gespeichert -> /Users/dominikmuller/Projects/GitHub/FRULEX/results/confusion_matrix.png

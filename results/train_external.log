@@ -1,0 +1,113 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Device: mps
+Lade Datensatz (Download beim ersten Mal ~1.7 GB) ...
+Generating train split:   0%|          | 0/2492 [00:00<?, ? examples/s]Generating train split:   4%|▍         | 100/2492 [00:00<00:04, 558.74 examples/s]Generating train split:  12%|█▏        | 300/2492 [00:00<00:01, 1184.19 examples/s]Generating train split:  28%|██▊       | 700/2492 [00:00<00:00, 1987.18 examples/s]Generating train split:  37%|███▋      | 931/2492 [00:00<00:00, 1945.19 examples/s]Generating train split:  49%|████▉     | 1231/2492 [00:00<00:00, 2106.13 examples/s]Generating train split:  65%|██████▌   | 1631/2492 [00:00<00:00, 1683.23 examples/s]Generating train split:  79%|███████▊  | 1962/2492 [00:01<00:00, 1634.23 examples/s]Generating train split:  91%|█████████ | 2262/2492 [00:01<00:00, 1660.80 examples/s]Generating train split: 100%|██████████| 2492/2492 [00:01<00:00, 1774.04 examples/s]Generating train split: 100%|██████████| 2492/2492 [00:01<00:00, 1708.59 examples/s]
+Generating test split:   0%|          | 0/623 [00:00<?, ? examples/s]Generating test split:  32%|███▏      | 200/623 [00:00<00:00, 907.80 examples/s]Generating test split: 100%|██████████| 623/623 [00:00<00:00, 2185.98 examples/s]Generating test split: 100%|██████████| 623/623 [00:00<00:00, 1914.76 examples/s]
+36 Klassen | Train 2492 | Test 623
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 01/15 | loss=1.553 train_acc=0.575 | test_acc=0.775
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 02/15 | loss=0.603 train_acc=0.810 | test_acc=0.817
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 03/15 | loss=0.419 train_acc=0.860 | test_acc=0.815
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 04/15 | loss=0.314 train_acc=0.881 | test_acc=0.848
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 05/15 | loss=0.249 train_acc=0.909 | test_acc=0.830
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 06/15 | loss=0.219 train_acc=0.921 | test_acc=0.803
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 07/15 | loss=0.174 train_acc=0.946 | test_acc=0.844
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 08/15 | loss=0.135 train_acc=0.954 | test_acc=0.833
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 09/15 | loss=0.142 train_acc=0.952 | test_acc=0.844
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 10/15 | loss=0.111 train_acc=0.963 | test_acc=0.838
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 11/15 | loss=0.107 train_acc=0.965 | test_acc=0.835
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 12/15 | loss=0.100 train_acc=0.969 | test_acc=0.865
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 13/15 | loss=0.081 train_acc=0.973 | test_acc=0.844
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 14/15 | loss=0.068 train_acc=0.974 | test_acc=0.862
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/Users/dominikmuller/Projects/GitHub/FRULEX/.venv/lib/python3.12/site-packages/PIL/Image.py:1043: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Epoch 15/15 | loss=0.079 train_acc=0.971 | test_acc=0.870
+
+Beste Test-Accuracy (extern): 0.870 -> /Users/dominikmuller/Projects/GitHub/FRULEX/models/mobilenet_v3_external.pt

@@ -1,0 +1,25 @@
+Device: mps
+30 Klassen | Gewicht mean=344g std=243g
+Tuetenbilder: +38 Training, 29 Bag-Test
+Train: 938 | Test: 232
+Epoch 01/18 | loss=2.231 train_acc=0.449 | test_acc=0.422
+Epoch 02/18 | loss=0.664 train_acc=0.784 | test_acc=0.647
+Epoch 03/18 | loss=0.347 train_acc=0.886 | test_acc=0.797
+Epoch 04/18 | loss=0.281 train_acc=0.889 | test_acc=0.823
+Epoch 05/18 | loss=0.233 train_acc=0.917 | test_acc=0.888
+Epoch 06/18 | loss=0.204 train_acc=0.937 | test_acc=0.901
+Epoch 07/18 | loss=0.159 train_acc=0.945 | test_acc=0.935
+Epoch 08/18 | loss=0.184 train_acc=0.932 | test_acc=0.957
+Epoch 09/18 | loss=0.140 train_acc=0.953 | test_acc=0.953
+Epoch 10/18 | loss=0.105 train_acc=0.965 | test_acc=0.922
+Epoch 11/18 | loss=0.173 train_acc=0.942 | test_acc=0.948
+Epoch 12/18 | loss=0.128 train_acc=0.955 | test_acc=0.974
+Epoch 13/18 | loss=0.054 train_acc=0.982 | test_acc=0.966
+Epoch 14/18 | loss=0.062 train_acc=0.975 | test_acc=0.948
+Epoch 15/18 | loss=0.097 train_acc=0.972 | test_acc=0.970
+Epoch 16/18 | loss=0.046 train_acc=0.983 | test_acc=0.978
+Epoch 17/18 | loss=0.096 train_acc=0.967 | test_acc=0.978
+Epoch 18/18 | loss=0.070 train_acc=0.971 | test_acc=0.974
+
+Beste Test-Accuracy (Fusion): 0.978 -> /Users/dominikmuller/Projects/GitHub/FRULEX/models/mobilenet_v3_fusion.pt
+Bag-Test (Fusion, n=29): accuracy = 0.586
