@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import time
-test_img = cv2.imread("images/Tomaten-Cocktail/PICT_20250604_154015.JPG", cv2.COLOR_BGR2RGB)
+test_img = cv2.imread("images/test_images_internetz/OIP-1414250489.jpg", cv2.COLOR_BGR2RGB)
 
 
 
@@ -100,4 +100,5 @@ remove_dots(test_img)
 end = time.time_ns()
 print((end - start) / 1_000_000_000)
 
+test_img = remove_dots(test_img)
 cv2.imwrite("test/img4.jpeg", test_img)
